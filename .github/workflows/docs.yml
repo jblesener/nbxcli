@@ -35,10 +35,16 @@ jobs:
           source: ./docs
           destination: ./_site
           future: true
+      # The site is served under /nbxcli, so expose the build at that path for
+      # root-relative links to resolve.
+      - name: Prepare link check root
+        run: |
+          mkdir _linkcheck
+          ln -s ../_site _linkcheck/nbxcli
       - name: Check generated internal links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --no-progress ./_site
+          args: --offline --no-progress --root-dir ${{ github.workspace }}/_linkcheck --index-files index.html ./_site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./_site
