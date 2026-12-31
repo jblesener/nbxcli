@@ -94,7 +94,7 @@ func (c *Client) Provision(ctx context.Context, baseURL, username, password, cer
 	if transport.TLSClientConfig, err = tlsConfig(certificateThumbprint); err != nil {
 		return ProvisionResult{}, err
 	}
-	client := &http.Client{Transport: transport, Timeout: c.timeout}
+	client := c.newHTTPClient(transport)
 	response, err := client.Do(req)
 	if err != nil {
 		return ProvisionResult{}, err

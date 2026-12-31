@@ -128,6 +128,12 @@ explicitly use `--yes` for automation):
 nbxcli auth profile remove retired-lab
 ```
 
+## Privacy
+
+nbxcli has no telemetry and exchanges data with the NetBox servers you configure.
+See the [privacy policy](https://jblesener.github.io/nbxcli/privacy.html) for how
+credentials, tokens, and profiles are handled and deleted.
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).

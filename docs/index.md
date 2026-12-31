@@ -32,4 +32,4 @@ Tokens are never saved in the profile file. Commands that expose, remove, or cha
 
 nbxcli discovers the first-party model resources offered by the connected NetBox instance. It lists and retrieves records, then creates, partially updates, or deletes one record at a time. Table output is optimized for a terminal; JSON output preserves complete API records for automation.
 
-For every command and flag, use the generated [command reference](reference/).
+For every command and flag, use the generated [command reference](reference/nbxcli.html).
