@@ -56,7 +56,7 @@ nbxcli contacts the server whose URL you enter, and only when you run a command 
 
 - **HTTPS and HTTP:** HTTPS encrypts data in transit. If you configure an `http://` URL, credentials, tokens, and data are sent without encryption. Use HTTPS.
 - **Certificates:** if certificate verification fails during login, nbxcli makes a separate connection to read the server's certificate, without sending credentials, and asks before trusting it.
-- **Redirects:** nbxcli follows redirects issued by the server. Some redirects cause request data, including the username and password submitted at login, to be sent to the redirect destination. Configure the final URL of a server you trust.
+- **Redirects:** versions after 1.6.0 refuse redirects to a different scheme, host, or port, so your credentials and data are not forwarded to another server. Version 1.6.0 follows such redirects, and some cause request data, including the username and password submitted at login, to be sent to the redirect destination. Upgrade, or configure the final URL of a server you trust.
 - **Proxies:** nbxcli honors the standard `HTTP_PROXY`, `HTTPS_PROXY`, and `NO_PROXY` environment variables, so requests may pass through a proxy you or your organization configured.
 
 The operator of each NetBox server controls the data it receives, including its logs, retention, and access. Contact that operator about data held there.

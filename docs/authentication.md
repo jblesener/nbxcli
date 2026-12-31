@@ -17,6 +17,8 @@ The prompt collects the profile name, NetBox URL, username, and password. The to
 Certificate verification remains enabled by default. If it fails, `nbxcli` displays the server's SHA-256 leaf-certificate thumbprint and asks whether to trust it. Verify that value out of band before confirming: it is pinned to the profile, and future connections reject a different certificate. Profiles created with the former insecure-TLS option must be authenticated again to establish a pin.
 </div>
 
+Enter the final URL of your NetBox server. `nbxcli` refuses redirects to a different scheme, host, or port, including from `http://` to `https://`, so that credentials are never forwarded to another address. If a saved profile reports a refused redirect, log in again with the new URL.
+
 ## Profiles
 
 Use profiles to separate environments and switch the default target:

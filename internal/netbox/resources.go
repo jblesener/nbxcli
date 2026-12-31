@@ -269,7 +269,7 @@ func (c *Client) request(ctx context.Context, baseURL, token, certificateThumbpr
 	if transport.TLSClientConfig, err = tlsConfig(certificateThumbprint); err != nil {
 		return nil, nil, err
 	}
-	client := &http.Client{Transport: transport, Timeout: c.timeout}
+	client := c.newHTTPClient(transport)
 	response, err := client.Do(req)
 	if err != nil {
 		return nil, nil, err
